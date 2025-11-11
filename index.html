@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Worldopedia</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-[var(--bg)] text-[var(--text)] transition-colors">
+    <div class="relative min-h-screen flex flex-col font-sans">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-6 border-b border-[var(--border)] px-6 md:px-10 py-3 sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-[color:rgb(255_255_255_/_0.6)] dark:supports-[backdrop-filter]:bg-[color:rgb(0_0_0_/_0.3)]">
+        <div class="flex items-center gap-8">
+          <a href="./" class="flex items-center gap-3 text-[var(--text-strong)]">
+            <img src="logo.png" alt="Worldopedia Logo" class="w-8 h-8 object-contain" />
+            <h1 class="text-lg font-bold tracking-tight">Worldopedia</h1>
+          </a>
+          <nav class="hidden md:flex items-center gap-6">
+            <a class="text-sm font-medium hover:opacity-80" href="./">Home</a>
+            <a class="text-sm font-medium hover:opacity-80" href="explore.html">Explore</a>
+            <a class="text-sm font-medium hover:opacity-80" href="#about">About</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3 md:gap-6">
+          <label class="flex min-w-40 h-10 max-w-64">
+            <div class="flex w-full items-stretch rounded-lg h-full">
+              <div class="text-[var(--muted)] flex bg-[var(--muted-bg)] items-center justify-center pl-3 rounded-l-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+              </div>
+              <input id="searchInput" placeholder="Search for a country" class="form-input flex w-full flex-1 rounded-r-lg border-0 bg-[var(--muted-bg)] placeholder:text-[var(--muted)] focus:ring-0 text-sm px-3" />
+            </div>
+          </label>
+
+          <button id="themeToggle" class="h-10 px-3 rounded-lg bg-[var(--muted-bg)] text-sm font-semibold hover:opacity-90">Toggle Theme</button>
+
+          <a id="authBtn" href="login.html" class="h-10 px-4 rounded-lg bg-[var(--primary)] text-[var(--on-primary)] text-sm font-bold hover:opacity-90">Login</a>
+          <button id="logoutBtn" class="hidden h-10 px-3 rounded-lg bg-[var(--muted-bg)] text-sm font-medium">Logout</button>
+        </div>
+      </header>
+
+      <img src="map.jpg" alt="World Map Banner" class="w-full h-64 object-cover">
+
+      <!-- Hero -->
+      <section class="@container px-4 md:px-10">
+        <div class="min-h-[320px] md:min-h-[420px] mt-4 rounded-xl bg-cover bg-center bg-no-repeat grid place-items-center text-center p-6" style="background-image: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.5)), url('assets/map.jpg');">
+          <div class="max-w-3xl flex flex-col gap-2">
+            <h2 class="text-white text-3xl md:text-5xl font-black tracking-tight">Explore the World with Worldopedia.</h2>
+            <p class="text-white/90 text-sm md:text-base">Know the world, one country at a time.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main -->
+      <main class="flex-1 px-4 md:px-10 py-8 max-w-7xl w-full mx-auto">
+        <h3 class="text-xl md:text-2xl font-bold mb-4">All Countries</h3>
+        <div id="grid" class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"></div>
+        <div id="status" class="mt-6 text-sm text-[var(--muted)]"></div>
+      </main>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

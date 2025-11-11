@@ -1,0 +1,46 @@
+/* Theme variables based on your palette
+   Hex / RGB:
+   #c2e4cb (194,228,203)
+   #f2f3f5 (242,243,245)
+   #fee193 (254,225,147)
+   #9cc0fa (156,192,250)
+   #a8dab5 (168,218,181)
+*/
+:root {
+  --green-100: #c2e4cb;
+  --grey-50:  #f2f3f5;
+  --amber-200:#fee193;
+  --blue-200: #9cc0fa;
+  --green-200:#a8dab5;
+
+  --bg: var(--grey-50);
+  --card: #ffffff;
+  --text: #0d141c;
+  --text-strong: #0b1017;
+  --muted: #49739c;
+  --muted-bg: #e7edf4;
+  --border: #e7edf4;
+  --primary: var(--blue-200);
+  --on-primary: #0d141c;
+  --accent: var(--amber-200);
+}
+
+html.dark {
+  --bg: #0b1117;
+  --card: #0f1621;
+  --text: #e6eef8;
+  --text-strong: #ffffff;
+  --muted: #9bb4cc;
+  --muted-bg: #0c131d;
+  --border: #202b3a;
+  --primary: #4b89ff;  /* harmonious with #9cc0fa */
+  --on-primary: #ffffff;
+  --accent: #ffd66e;   /* close to #fee193 */
+}
+
+.card {
+  transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+}
